@@ -3,6 +3,7 @@
 	import { untrack } from 'svelte';
 	import { Canvas } from '@threlte/core';
 	import Grid from './grid.svelte';
+	import { Selected } from './selected.svelte';
 
 	let test = new Reactor(3, 3, 3);
 
@@ -31,9 +32,7 @@
 <main>
 	<h1>Welcome to {test.power.toFixed(2)}</h1>
 	<div class="canvas">
-		<Canvas>
-			<Grid reactor={test} />
-		</Canvas>
+		<Grid reactor={test} />
 	</div>
 </main>
 
