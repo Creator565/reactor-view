@@ -4,7 +4,6 @@
 	import { interactivity } from '@threlte/extras';
 	import { Reactor } from './model.svelte';
 	import { Selected } from './selected.svelte';
-	import { Edges, useTexture, useCursor } from '@threlte/extras';
 	import { CellType } from './model.svelte';
 	import Cell from './cell.svelte';
 
@@ -15,7 +14,7 @@
 	}: {
 		reactor: Reactor;
 		selected: Selected;
-		onclickvisible?: (e: IntersectionEvent<MouseEvent>) => void;
+		onclickvisible?: (e: IntersectionEvent<MouseEvent>, coords: [number, number, number]) => void;
 	} = $props();
 
 	let scale = $derived(
@@ -59,22 +58,26 @@
 	</OrbitControls>
 </T.PerspectiveCamera>
 
-{#each reactor.grid as plane, x}
-	{#each plane as row, y}
-		{#each row as cell, z}
+{#each reactor.grid, x}
+	{#each reactor.grid[x], y}
+		{#each reactor.grid[x][y], z}
 			{#if !selected.selected || (selected.selectedPlane === 'x' && x === selected.selectedIndex) || (selected.selectedPlane === 'y' && y === selected.selectedIndex) || (selected.selectedPlane === 'z' && z === selected.selectedIndex)}
 				<Cell
-					cell={cell.cellType}
+					cell={reactor.grid[x][y][z].cellType}
 					position={[x * scale, y * scale, z * scale]}
 					{scale}
-					onclick={onclickvisible}
+					onclick={(e) => {
+						if (onclickvisible) {
+							onclickvisible(e, [x, y, z]);
+						}
+					}}
 				/>
 			{:else}
 				<Cell
-					cell={cell.cellType}
+					cell={reactor.grid[x][y][z].cellType}
 					position={[x * scale, y * scale, z * scale]}
 					{scale}
-					opacity={0.1}
+					opacity={0.07}
 				/>
 			{/if}
 		{/each}

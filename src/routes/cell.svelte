@@ -30,7 +30,7 @@
 		{:else if cell === CellType.ColdMultiplier}
 			<T.MeshBasicMaterial map={coldMultiplierTexture} transparent={true} {opacity} />
 		{:else}
-			<T.MeshBasicMaterial map={emptyTexture} />
+			<T.MeshBasicMaterial map={emptyTexture} transparent={true} {opacity} />
 		{/if}
 		<Edges color="black" />
 	</T.Mesh>

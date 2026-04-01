@@ -1,7 +1,7 @@
 import { enumerate3D, adjacentOffsets, orthogonalOffsets } from "./helpers.svelte";
 
 
-abstract class Cell {
+export abstract class Cell {
   abstract readonly cellType: CellType;
 }
 
@@ -55,6 +55,16 @@ export enum CellType {
   HeatMultiplier = "*+",
   ColdMultiplier = "*-",
   Empty = "."
+}
+
+export function relevantDataFromCell(cell: Cell): {} {
+  if (cell instanceof EmptyCell) return {};
+  else if (cell instanceof Heater) return { "value": cell.value, "totalMultiplier": cell.totalMultiplier, "cooling": cell.cooling };
+  else if (cell instanceof HeatMultiplier) return {};
+  else if (cell instanceof Cooler) return { "value": cell.value, "totalMultiplier": cell.totalMultiplier };
+  else if (cell instanceof ColdMultiplier) return {};
+  else return {};
+
 }
 
 export class Reactor {

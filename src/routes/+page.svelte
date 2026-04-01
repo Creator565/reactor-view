@@ -1,11 +1,9 @@
 <script lang="ts">
 	import { Reactor, CellType } from './model.svelte';
 	import { untrack } from 'svelte';
-	import { Canvas } from '@threlte/core';
 	import Grid from './grid.svelte';
-	import { Selected } from './selected.svelte';
 
-	let test = new Reactor(3, 3, 3);
+	let reactor = new Reactor(3, 3, 3);
 
 	$effect(() => {
 		untrack(() => {
@@ -18,9 +16,9 @@
 							(x === 0 && z === 2) ||
 							(x === 2 && z === 2)
 						) {
-							test.setCell(x, y, z, CellType.Heater);
+							reactor.setCell(x, y, z, CellType.Heater);
 						} else {
-							test.setCell(x, y, z, CellType.HeatMultiplier);
+							reactor.setCell(x, y, z, CellType.HeatMultiplier);
 						}
 					}
 				}
@@ -30,9 +28,9 @@
 </script>
 
 <main>
-	<h1>Welcome to {test.power.toFixed(2)}</h1>
+	<h1>Total power: {reactor.power.toFixed(2)}</h1>
 	<div class="canvas">
-		<Grid reactor={test} />
+		<Grid {reactor} />
 	</div>
 </main>
 
